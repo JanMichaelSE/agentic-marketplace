@@ -5,7 +5,6 @@
 - Keep the `README.md` `Contents` section updated when adding, removing, renaming, or moving any top-level section.
 - When adding, removing, renaming, or moving any plugin or skill, update the compact `README.md` skill map and plugin catalog in the same change.
 - Keep `README.md` links pointed at the actual plugin `README.md` files, skill `SKILL.md` files, and specialist subagent files.
-- Keep `.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json` aligned with the plugin folders under `plugins/`.
 - If a plugin README contains its own skill table, update it when that plugin's skills change.
 
 ## Repository Purpose
@@ -20,6 +19,7 @@ The top-level README is the human-facing catalog. It should make the repo easy t
 agentic-marketplace/
 ├── .agents/plugins/marketplace.json   # Codex marketplace manifest
 ├── .claude-plugin/marketplace.json    # Claude Code marketplace manifest
+├── scripts/check.mjs                  # Marketplace rule checks (run in CI)
 ├── plugins/
 │   ├── README.md                      # Plugin scaffold guidance
 │   ├── <plugin-name>/
@@ -80,13 +80,11 @@ description: Short trigger and usage description.
 ---
 ```
 
-The `name` should match the skill directory name. The `description` should be specific enough for an agent to know when to invoke it.
+The `description` should be specific enough for an agent to know when to invoke it.
 
-Every skill directory must also include `agents/openai.yaml`. Give it a
-human-facing `interface.display_name` and `interface.short_description`; use
-`policy.allow_implicit_invocation: false` when `SKILL.md` sets
-`disable-model-invocation: true`, and otherwise omit that policy block so Codex
-can discover model-invoked skills.
+Every skill directory also includes `agents/openai.yaml` with Codex/OpenAI UI metadata. `scripts/check.mjs` enforces the mechanical rules for both files.
+
+To reference a skill in another plugin, name it ("call the Skill tool with `domain-modeling`") instead of linking to its path. Each installed plugin lives in its own versioned folder, so a cross-plugin path never resolves.
 
 ## Documentation Expectations
 
@@ -102,15 +100,16 @@ When changing marketplace contents:
 
 ## Versioning
 
-When a plugin changes, bump its version by a patch or minor release. A major
+When a plugin changes, bump its version in both `plugin.json` files by a patch or minor release; installed copies are cached by version, so an unbumped change never reaches them. A major
 version bump requires explicit user authorization.
 
 ## Validation
 
-Before finishing a documentation or structure change, run:
+Before finishing any change, run:
 
 ```bash
 git diff --check
+node scripts/check.mjs --base origin/main
 ```
 
-Also confirm any new links point at files that exist in this checkout.
+The script checks skill frontmatter, `openai.yaml` invocation policy, manifest alignment, Claude/Codex version parity, links, and version bumps. CI runs it on every pull request.

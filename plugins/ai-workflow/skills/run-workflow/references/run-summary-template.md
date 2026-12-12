@@ -13,6 +13,8 @@ Status: IN_PROGRESS | PASS | REPAIR_REQUIRED | HUMAN_REQUIRED | BLOCKED
 
 ## Slice Selection Source
 
+## Selected Phases
+
 ## Explicit Slice Paths
 
 ## Run State
@@ -71,6 +73,7 @@ Status: IN_PROGRESS | PASS | REPAIR_REQUIRED | HUMAN_REQUIRED | BLOCKED
 - `Feature Root`: local `.scratch/<feature-slug>/` directory.
 - `Review Target`: working-tree diff, staged diff, commit range, branch comparison, or explicit file scope.
 - `Slice Selection Source`: state whether slice paths were user-supplied or derived from the feature root after validating the execution plan and slice readiness.
+- `Selected Phases`: the phases this run covers (`implement`, `refactor`, `review`, `repair`, `pr`), all of them unless the user named a subset.
 - `Explicit Slice Paths`: list only selected slices in execution order, not every ready slice in the feature root. Record this list before implementation starts and keep using it for resume.
 - `Run State`: `IN_PROGRESS` until a terminal outcome is reached; after terminal handoff, match `Status`.
 - `Current Stage`: one of `selecting-slices`, `implementation`, `refactor`, `review-cycle-1`, `repair-cycle-1`, `review-cycle-2` (only when explicitly requested), `pr-body`, or `terminal`.

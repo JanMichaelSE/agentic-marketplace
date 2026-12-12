@@ -17,7 +17,7 @@ See [tests.md](tests.md) for examples, including tautological-test failures, and
 
 ## Foundation Guidance
 
-When the software-architecture plugin is installed, use [codebase-design](../../../software-architecture/skills/codebase-design/SKILL.md) as the canonical source for architecture vocabulary and [domain-modeling](../../../software-architecture/skills/domain-modeling/SKILL.md) for project language and ADR practices. Do not recreate their definitions here.
+When the software-architecture plugin is installed, call the Skill tool with `codebase-design` as the canonical source for architecture vocabulary and with `domain-modeling` for project language and ADR practices. Do not recreate their definitions here.
 
 These companion skills are optional: if they are unavailable, read the project's existing glossary and ADRs, agree on the test seam in plain language, and continue without creating project documents. Their absence must not block TDD.
 

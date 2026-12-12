@@ -48,6 +48,12 @@ Two slices may run in the same batch only when all of these are true:
 
 Serialize when the relationship is unclear. Record the reason in the run summary.
 
+Parallel workers share one working tree and see each other's unfinished edits. So, within a parallel batch:
+
+- Each worker runs only the focused validation for its own slice: tests, typecheck, or lint scoped to its write boundary. The parent runs full-suite validation once, after every worker in the batch has finished.
+- Workers never run commands that rewrite the shared tree, such as `git stash`, `git checkout -- <path>`, `git restore`, or `git reset`.
+- To check whether a failure existed before the run, the parent runs it on a clean worktree of the base commit. Claim a failure is pre-existing only when that check, or a serial worker, actually ran.
+
 ## Concurrency Groups
 
 Use `Concurrency Group` as an audit label for mutually sensitive work, not as the only safety mechanism.

@@ -12,7 +12,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 ## Steps
 
-1. Use [writing-for-agents](../../../productivity/skills/writing-for-agents/SKILL.md) for the style guide to steering files when the productivity plugin is available. If unavailable, keep recommendations concise, actionable, and focused on one source of truth.
+1. Call the Skill tool with `writing-for-agents` for the style guide to steering files when the productivity plugin is available. If unavailable, keep recommendations concise, actionable, and focused on one source of truth.
 
 2. Read the primary sources for the session the user specifies. Default to the current conversation and its artifacts when no session is named. For another session, use the specified logs or available read-only session tools; if access is missing, report that limit. Redact sensitive information before quoting evidence.
 
@@ -28,7 +28,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 4. Present candidates in order of severity. For each, cite a concrete session failure or repository gap, the smallest proposed improvement, and the validation that would show it works. Distinguish observed failures from inferences; state when no justified improvement was found.
 
-A retrospective produces recommendations. Apply changes only when the user has authorized that scope; do not treat the retrospective request as permission to edit global guidance, install tooling, commit, or publish tracker updates. For a broader repository-guidance assessment, the optional [improve-repo-harness](../../../experimental/skills/improve-repo-harness/SKILL.md) provides a separate workflow.
+A retrospective produces recommendations. Apply changes only when the user has authorized that scope; do not treat the retrospective request as permission to edit global guidance, install tooling, commit, or publish tracker updates. For a broader repository-guidance assessment, the optional `improve-repo-harness` skill (experimental plugin) provides a separate workflow.
 
 ## Reference
 

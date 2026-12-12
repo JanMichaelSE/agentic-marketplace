@@ -14,8 +14,8 @@ truth for its own structure and conventions.
 ## Scope
 
 This skill improves durable, repository-local guidance. It does not author a
-domain model or architecture decisions. Route material domain-model work to
-[domain-modeling](../../../software-architecture/skills/domain-modeling/SKILL.md).
+domain model or architecture decisions. Route material domain-model work to the
+`domain-modeling` skill (software-architecture plugin).
 
 ## Process
 
