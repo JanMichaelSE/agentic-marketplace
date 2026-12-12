@@ -119,6 +119,7 @@ agentic-marketplace/
 │   ├── software-architecture/
 │   ├── ui-ux/
 │   └── README.md                      # Plugin scaffold guidance
+├── scripts/check.mjs                  # Marketplace rule checks (run in CI)
 ├── AGENTS.md                          # Maintenance instructions for agents
 └── README.md
 ```
@@ -141,6 +142,6 @@ Codex/OpenAI discovery and UI metadata.
 
 1. Propose a new skill, plugin, agent, or enhancement in an issue or discussion when useful.
 2. Create a branch from `main` and keep the change scoped.
-3. Test the behavior or provide validation evidence for docs-only changes.
+3. Test the behavior or provide validation evidence for docs-only changes, and run `node scripts/check.mjs --base origin/main`.
 4. Update the root `README.md`, the relevant plugin `README.md`, and marketplace manifests when plugin, skill, or agent contents change.
 5. Open a pull request against `main` and confirm you reviewed the security section.

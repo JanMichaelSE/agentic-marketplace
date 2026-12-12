@@ -50,6 +50,7 @@ Instructions:
 - Keep edits inside the write boundary.
 - Write exactly one implementation summary under `.scratch/<feature-slug>/implementation/`.
 - Leave changes uncommitted.
+- In a parallel batch, run only focused validation for this slice, and never run `git stash`, `git checkout -- <path>`, `git restore`, or `git reset`.
 - Report status, changed files, validation evidence, risks, and summary path.
 ```
 

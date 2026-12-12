@@ -46,7 +46,7 @@ gh pr view <number> --repo <owner>/<repo> --json title,body,state,reviews
 
 ### Create with a body file
 
-For Markdown, tables, or backticks, use `--body-file` rather than an inline shell argument. Write the body with AI Workflow's [pr](../../../ai-workflow/skills/pr/SKILL.md) skill when that plugin is installed; otherwise follow the repository's PR template.
+For Markdown, tables, or backticks, use `--body-file` rather than an inline shell argument. Write the body with the ai-workflow plugin's `pr` skill when that plugin is installed; otherwise follow the repository's PR template.
 
 ```bash
 cat > /tmp/pr-body.md << 'EOF'

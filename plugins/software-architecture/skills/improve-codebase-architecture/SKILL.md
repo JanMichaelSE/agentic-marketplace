@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Find evidence-based, active-change architecture improvements using shared design and domain-modeling guidance. Use when a user wants to reduce architectural friction, deepen a module, or make a current change safer, more testable, and easier to navigate.
+description: Find evidence-based, active-change architecture improvements using shared design and domain-modeling guidance. Use when a user wants to reduce architectural friction, deepen a module, make a current change safer, more testable, and easier to navigate, or survey a repo or area for its highest-friction candidates.
 ---
 
 # Improve Codebase Architecture
@@ -17,13 +17,24 @@ Both are companion guidance, not a precondition. If either is unavailable, conti
 
 ### 1. Scope to Active Change
 
-Start with the code, defect, feature, or review concern currently being changed. Identify:
+If there is no active change and the user asks to audit a whole repo or area, run the survey branch below first. Otherwise, start with the code, defect, feature, or review concern currently being changed. Identify:
 
 - The intended observable outcome and callers affected
 - Demonstrated friction, such as repeated change across files, an unsafe seam, a failing test, or an unclear ownership path
 - The smallest architectural improvement that would reduce that friction now
 
 Apply YAGNI: do not recommend abstraction, extension points, generalized frameworks, or broad reorganization for hypothetical future use. A candidate needs evidence from the active change, not merely an aesthetically preferable structure.
+
+#### Survey branch: no active change
+
+Take the evidence of friction from the repo's history instead of a current change:
+
+- Files that keep changing together (`git log --name-only` over recent months).
+- Churn hotspots, and files touched by bug-fix commits.
+- Areas named in recent review findings, retros, or open issues.
+- Untested or hard-to-test paths on the main flows.
+
+Each candidate still needs that evidence; structure alone isn't enough. Present at most five candidates in the step 3 format, ranked by demonstrated friction, and stop. Once the user picks one, treat it as the active change and continue from step 2.
 
 ### 2. Explore
 

@@ -1,6 +1,6 @@
 ---
 name: simplify-code
-description: Simplify explicitly scoped code while preserving behavior. Use when a user asks to simplify, clean up, reduce complexity, remove duplication, or improve readability; do not use for a generic bug, security, or requirements-conformance review.
+description: Simplify explicitly scoped code while preserving behavior. Use when a user asks to simplify, clean up, reduce complexity, remove duplication, improve readability, or survey a repo for simplification targets; do not use for a generic bug, security, or requirements-conformance review.
 ---
 
 # Simplify Code
@@ -15,6 +15,13 @@ its observable behavior. Prefer clear, explicit code over terse or clever code.
 3. State the behavior that must be preserved and the focused validation to run.
 4. Do not widen the scope to unrelated cleanup, dependencies, or interfaces
    without approval.
+
+If the user asks to clean up a whole repo or area without naming targets,
+survey first and edit nothing. Apply the review lenses read-only, then present
+at most five candidate targets ranked by benefit. For each, give its files, the
+lens that flags it, the evidence (such as duplicated blocks, dead code, or
+churn), and the behavior to preserve. Once the user picks targets, they are the
+confirmed scope for step 2.
 
 ## Review Lenses
 

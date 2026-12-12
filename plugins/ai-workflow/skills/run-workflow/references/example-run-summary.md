@@ -17,6 +17,10 @@ working-tree diff
 
 Derived from feature root after validating `execution-plan.md` and ready slice files.
 
+## Selected Phases
+
+All: implement, refactor, review, repair, pr.
+
 ## Explicit Slice Paths
 
 - `.scratch/example-feature/slices/01-first-slice.md`

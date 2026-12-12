@@ -29,7 +29,15 @@ Before running workflow mode, confirm:
 - Dirty-worktree ownership is clear for every implementation and repair boundary.
 - The requested change target for review and the PR body is explicit, such as a working-tree diff, staged diff, commit range, branch comparison, or file scope.
 
+`.scratch/` is usually gitignored, so a fresh worktree has none. Look for the feature root in this order and nowhere else: the current checkout, the main checkout (the first entry of `git worktree list`), then the other worktrees `git worktree list` names. Never search the wider filesystem. If none of them has it, stop with `BLOCKED` and ask the user for the path.
+
 Feature-root input is selection input only. If the user supplies only the feature root, derive the approved slice list from the execution plan and ready slice files, then record the exact ordered slice paths in the run summary before implementation starts. Do not auto-sweep every ready slice. Worker dispatch always uses the recorded explicit slice list, and every `implement-scope` worker receives exactly one explicit slice path.
+
+## Phase Selection
+
+The phases are `implement`, `refactor`, `review`, `repair`, and `pr`. Run all of them unless the user names a subset, such as "only the implement phase". Record the selected phases in the run summary before implementation starts, and run only those stages.
+
+A narrowed run still does everything else: steps 1-6, loading the reference file for every selected phase, using its worker packets, and keeping `orchestration/run-summary.md` current. A run that skipped `review` never reports `PASS`: report `HUMAN_REQUIRED`, and name the phases not run as the next action.
 
 ## Reference Files
 
@@ -58,7 +66,7 @@ Record the discovery mode and any fallback reason in the run summary.
 
 ## Process
 
-1. Confirm workflow mode, feature root, slice selection source, review target, whether a post-repair re-review is explicitly requested, and local output paths.
+1. Confirm workflow mode, selected phases, feature root, slice selection source, review target, whether a post-repair re-review is explicitly requested, and local output paths.
 2. Inspect current git state and report tracked modifications plus relevant untracked files.
 3. Rediscover repo guardrails, validation expectations, nearby skill patterns, and the supplied execution plan.
 4. Read the execution plan and every supplied or derived slice file fully.

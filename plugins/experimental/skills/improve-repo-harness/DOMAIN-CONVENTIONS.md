@@ -18,7 +18,7 @@ observation, not a reason to supply terminology or decisions.
 
 ## Route the user to the owner
 
-Use [domain-modeling](../../../software-architecture/skills/domain-modeling/SKILL.md)
+Call the Skill tool with `domain-modeling` (software-architecture plugin)
 when the user wants to resolve a term, establish a context boundary, materially
 improve a domain model, or record a durable decision. That skill owns the
 maintained formats for context documents and ADRs.

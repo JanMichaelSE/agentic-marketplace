@@ -1,0 +1,36 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  marketplace:
+    name: Marketplace rules
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Whitespace in this change
+        if: github.event_name == 'pull_request'
+        run: git diff --check "origin/${{ github.base_ref }}...HEAD"
+
+      - name: Structure, metadata, and links
+        if: github.event_name == 'push'
+        run: node scripts/check.mjs
+
+      - name: Structure, metadata, links, and version bumps
+        if: github.event_name == 'pull_request'
+        run: node scripts/check.mjs --base "origin/${{ github.base_ref }}"
