@@ -37,11 +37,10 @@ this round belongs to a later round, not this one.
 
 Finding **facts** is your job, never the user's. When a frontier question needs
 a fact from the environment (filesystem, tools, and so on), dispatch a
-sub-agent with a fresh context window to find it rather than asking the user. Do not block on it: a running
-exploration is an unsettled prerequisite, so only its downstream questions wait
-for the result — ask the rest of the frontier now. The **decisions** are the
-user's: put each to them and wait.
+sub-agent with a fresh context window to find it rather than asking the user.
+The **decisions** are the user's: put each to them and wait.
 
 The session is done when the frontier is empty: every branch of the design tree
-has been visited and nothing remains silently assumed. Do not act until the
+has been visited, every fact has been looked up, and nothing remains silently
+assumed. Do not act until the
 user confirms that you have reached a shared understanding.
