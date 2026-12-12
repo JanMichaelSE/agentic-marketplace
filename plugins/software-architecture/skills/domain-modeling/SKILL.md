@@ -15,7 +15,9 @@ reading the project's glossary for vocabulary.
 - Follow the repository's documented domain convention. Support both
   `GLOSSARY.md` / `GLOSSARY-MAP.md` and `CONTEXT.md` / `CONTEXT-MAP.md`.
 - Read an existing root map to identify the relevant scoped glossary and ADR
-  directory before assuming the root glossary applies. For a single context,
+  directory before assuming the root glossary applies. Most repos have a single
+  [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the
+  DDD sense; for a single context,
   use the established root glossary and `docs/adr/`.
 - If both conventions exist, follow repository guidance or map ownership;
   ask which is authoritative if they conflict. Do not merge or rename them

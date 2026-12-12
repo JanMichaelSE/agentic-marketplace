@@ -84,7 +84,7 @@ Autonomous slices should include:
 Status: ready-for-implementation
 Execution Mode: autonomous
 
-## Parent
+## Parent (optional)
 
 ## What to build
 
@@ -112,6 +112,8 @@ Execution Mode: autonomous
 </template>
 
 For dependencies, `Blocked By` must reference explicit slice file paths, such as `.scratch/<feature-slug>/slices/01-foundation.md`. If no dependency exists, write `None - can start immediately`.
+
+Write `Parent` only when the slices come from a tracked parent issue, such as a Jira Epic or Story: give the parent's title followed by its tracker reference. Otherwise omit the section.
 
 Use `Execution Mode: needs-human` for work that requires unresolved product decisions, access, credentials, manual review before implementation, or external coordination. Do not mark human-dependent work as autonomous.
 

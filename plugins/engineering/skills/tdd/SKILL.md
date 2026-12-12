@@ -71,6 +71,8 @@ A test is **tautological** when it passes because its setup already guarantees t
 
 A tautological test can fail when its fixture is wrong, but it supplies no evidence that the system works for a caller. Rewrite it to cross the agreed seam and assert a meaningful observable outcome. See [tests.md](tests.md) for examples.
 
+Reject **mock drift** too: a boundary mock that returns, raises, or writes something the real dependency never would, so the test passes against behavior that doesn't exist. Take the mock's behavior from an independent source of truth as well: a recorded response, the dependency's docs or types, or a contract test. See [mocking.md](mocking.md) for dependency guidance.
+
 ### 3. Tracer Bullet
 
 Write ONE test that confirms ONE thing about the system:

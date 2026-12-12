@@ -2,7 +2,7 @@
 name: retro
 description: "Review a coding session and recommend evidence-based improvements to the agent environment."
 metadata:
-  source: "https://github.com/mattpocock/skills/blob/49dd158/skills/engineering/retro/SKILL.md"
+  source: "https://github.com/mattpocock/skills/blob/8497ce4/skills/engineering/retro/SKILL.md"
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 ## Steps
 
-1. Use [writing-for-agents](../../../productivity/skills/writing-for-agents/SKILL.md) for the writing style guide when the productivity plugin is available. If unavailable, keep recommendations concise, actionable, and focused on one source of truth.
+1. Use [writing-for-agents](../../../productivity/skills/writing-for-agents/SKILL.md) for the style guide to steering files when the productivity plugin is available. If unavailable, keep recommendations concise, actionable, and focused on one source of truth.
 
 2. Read the primary sources for the session the user specifies. Default to the current conversation and its artifacts when no session is named. For another session, use the specified logs or available read-only session tools; if access is missing, report that limit. Redact sensitive information before quoting evidence.
 

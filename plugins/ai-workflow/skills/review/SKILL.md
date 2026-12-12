@@ -88,7 +88,7 @@ Assign stable finding IDs such as `REV-<scope>-001`. During re-review, preserve 
 1. Confirm mode, source inputs, concrete review target, and prior review inputs when supplied.
 2. Inspect current repo state and guardrails without editing files.
 3. Establish the target once:
-   - For a fixed point, confirm it resolves, capture `git diff <fixed-point>...HEAD`, list `git log <fixed-point>..HEAD --oneline`, and stop if the diff is empty.
+   - For a fixed point, confirm it resolves, capture `git diff --merge-base <fixed-point>` plus the untracked files (`git ls-files --others --exclude-standard`), list `git log <fixed-point>..HEAD --oneline`, and stop if both are empty.
    - For a staged, working-tree, PR, or explicit file target, record the exact command or paths and stop if the selected change is empty.
 4. Discover the governing specification without guessing:
    - In workflow mode, use the execution plan and approved slices first, then any explicitly supplied requirements or feature-matched local specifications.
@@ -114,7 +114,7 @@ Review quality is defined by Standards and Spec coverage. A change can pass eith
 - **Standards:** Check the reviewed diff against applicable repository guidance and the code-smell baseline. Documented standard breaches may be required fixes; baseline smells are judgement calls and normally optional improvements.
 - **Spec:** Check the reviewed diff against the governing specification for missing or partial requirements, incorrect behavior, and scope creep. Skip this axis only after the user confirms no governing specification exists.
 
-For each enabled axis, provide the same target, commit list where applicable, source inputs, and relevant diff hunks. A lane may return no findings, but it must report evidence checked. If a required axis cannot be covered cleanly by delegated lanes, parent-orchestrated results, or a bounded single-agent fallback, return `BLOCKED` with the missing input, access problem, failed lane, or scope risk.
+For each enabled axis, provide the same target (for a fixed point, both diff commands), commit list where applicable, source inputs, and relevant diff hunks. A lane may return no findings, but it must report evidence checked. If a required axis cannot be covered cleanly by delegated lanes, parent-orchestrated results, or a bounded single-agent fallback, return `BLOCKED` with the missing input, access problem, failed lane, or scope risk.
 
 ## Review Rules
 
