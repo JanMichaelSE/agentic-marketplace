@@ -8,6 +8,7 @@ Stable vendor-neutral workflow skills for turning planning context into implemen
 |------|--------|---------|-------------|
 | [**grill-me**](skills/grill-me/SKILL.md) | Available | Start a deliberate, round-by-round plan or design interview | Sharpening planning context before creating an execution plan |
 | [**grill-with-docs**](skills/grill-with-docs/SKILL.md) | Available | Start a deliberate interview that records confirmed domain decisions | Stress-testing planning context against domain language and ADRs before creating an execution plan |
+| [**plan-story**](skills/plan-story/SKILL.md) | Available | Plan a story as a visual artifact with value, before/after, clarifying questions, plan, and slices, then write the approved plan and slice files | Starting a Jira story and wanting to see, comment on, and approve the plan before any code; explicit user request only |
 | [**create-execution-plan**](skills/create-execution-plan/SKILL.md) | Available | Create `.scratch/<feature-slug>/execution-plan.md` from planning context | Moving from idea, PRD, ticket, or conversation into an implementation source of truth |
 | [**create-implementation-slices**](skills/create-implementation-slices/SKILL.md) | Available | Break an execution plan into approved autonomous implementation slices | Preparing bounded implementation work |
 | [**run-workflow**](skills/run-workflow/SKILL.md) | Available | Orchestrate approved slices through implementation, refactor, one review-and-repair pass, and engineer handoff | Coordinating a complete local workflow after approved slices exist |
@@ -25,6 +26,7 @@ Stable vendor-neutral workflow skills for turning planning context into implemen
 
 1. Gather planning context from any source: conversation, local docs, issue text, PRD, design notes, or repository inspection.
 2. Use `grill-me` to resolve plan or design decisions, or use `grill-with-docs` when the conversation should also refine local domain language and documented decisions.
+   For a tracked story, `plan-story` covers steps 1 to 4 on one visual page and calls the next two skills once you approve it.
 3. Use `create-execution-plan` to publish `.scratch/<feature-slug>/execution-plan.md`.
 4. Use `create-implementation-slices` to propose slices and write approved files under `.scratch/<feature-slug>/slices/`.
 5. For Jira-backed workflows where the plan and slices already live in Jira, use `jira-plan-import` to pull the plan from the Epic/Story description and the slices from child Stories (Epic) or Sub-tasks (Story) into local artifacts. Use `jira-plan-sync` instead (or afterward) to push approved local plans/slices back up to Jira for Epic/Story.
@@ -48,11 +50,13 @@ Jira-backed workflows use Jira descriptions, child work items, and comments as t
 
 - `grill-me` delegates the interview to Productivity's [grilling](../productivity/skills/grilling/SKILL.md) skill.
 - `grill-with-docs` delegates the interview to `grilling` and records confirmed terminology and ADRs through Software Architecture's [domain-modeling](../software-architecture/skills/domain-modeling/SKILL.md) skill. Install those plugins alongside AI Workflow when using either entry point.
+- `plan-story` uses Atlassian's [acli-jira](../atlassian/skills/acli-jira/SKILL.md) skill when the session has no Jira connector, and the external `humanizer` skill for prose when it is installed.
 
 ## Artifact Layout
 
 ```text
 .scratch/<feature-slug>/
+  story-plan.html # plan-story, only in clients without artifacts
   execution-plan.md
   slices/
     01-<slice-slug>.md
@@ -79,6 +83,7 @@ Jira-backed workflows use Jira descriptions, child work items, and comments as t
 - Execution plans and slices are local workflow artifacts and should not be treated as committed project docs unless the repo owner asks for that.
 - Implementation and refactor workflows require explicit boundaries before editing and should not sweep unrelated repo areas.
 - New dependencies require explicit authorization in the execution plan, slice, or user instruction.
+- `plan-story` assigns the story, moves it to in progress, and publishes a private artifact; it creates follow-up stories only on request and stops before implementation.
 - `review` is read-only and normally reviews the assembled feature, story, or approved workflow scope after implementation; per-slice review is reserved for explicit, high-risk, long-running, independently owned, or independently releasable slices.
 - `review` does not perform repair, commits, PR posting, Jira updates, branch operations, or code edits.
 - `repair-findings` edits only within an explicit repair boundary, records each repair outcome, leaves changes uncommitted, and does not perform PR, Jira, branch, or re-review orchestration.
