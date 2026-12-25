@@ -1,0 +1,5 @@
+interface:
+  display_name: "Plan Story"
+  short_description: "Plan a story as a visual artifact to answer and approve"
+policy:
+  allow_implicit_invocation: false

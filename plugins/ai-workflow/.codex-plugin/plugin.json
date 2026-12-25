@@ -1,7 +1,7 @@
 {
   "name": "ai-workflow",
-  "version": "1.9.0",
-  "description": "Stable AI workflow skills for plan grilling, domain-aware decision capture, planning, slicing, orchestration, implementation, refactoring, two-axis review, repair, Jira-native plan and checkpoint sync, PR bodies that double as the engineer review handoff, and draft PR publishing.",
+  "version": "1.10.0",
+  "description": "Stable AI workflow skills for plan grilling, domain-aware decision capture, visual story planning, execution planning, slicing, orchestration, implementation, refactoring, two-axis review, repair, Jira-native plan and checkpoint sync, PR bodies that double as the engineer review handoff, and draft PR publishing.",
   "author": {
     "name": "Jan Montalvo"
   },
@@ -16,6 +16,7 @@
     "domain-modeling",
     "adr",
     "context",
+    "plan-story",
     "create-execution-plan",
     "execution-plan",
     "create-implementation-slices",
@@ -51,6 +52,7 @@
     "defaultPrompt": [
       "Use grill-me to interview me in rounds and resolve this plan before creating an execution plan.",
       "Use grill-with-docs to challenge this plan against the repository's domain language and documented decisions.",
+      "Use plan-story to plan this story as a visual artifact I can comment on and approve.",
       "Use create-execution-plan to turn this planning context into an execution plan.",
       "Use create-implementation-slices to break this execution plan into implementation slices.",
       "Use run-workflow to coordinate approved slices through implementation, refactor, review, repair, and local human review handoff.",

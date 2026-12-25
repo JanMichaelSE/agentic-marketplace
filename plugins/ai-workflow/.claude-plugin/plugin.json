@@ -1,7 +1,7 @@
 {
   "name": "ai-workflow",
-  "version": "1.9.0",
-  "description": "Stable AI workflow skills for planning, slicing, implementation, two-axis review, repair, Jira sync, PR bodies as the engineer handoff, and publishing.",
+  "version": "1.10.0",
+  "description": "Stable AI workflow skills for visual story planning, execution planning, slicing, implementation, two-axis review, repair, Jira sync, PR bodies as the engineer handoff, and publishing.",
   "author": { "name": "Jan Montalvo" },
   "homepage": "https://github.com/JanMichaelSE/agentic-marketplace/tree/main/plugins/ai-workflow",
   "repository": "https://github.com/JanMichaelSE/agentic-marketplace",
