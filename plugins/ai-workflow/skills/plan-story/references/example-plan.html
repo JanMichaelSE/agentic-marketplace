@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIB-42 Due-date reminders</title>
+<!-- Example for plan-story. The story, names, and addresses are invented. -->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12161c);--ink:light-dark(#141a21,#e9eef4);--soft:light-dark(#55616e,#a4b0bd);--line:light-dark(#d5dce3,#303a45);--band:light-dark(#f1f5f9,#1a2029);--old:#cfe3f5;--new:#ffc48a;--on:#141a21}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+header,section{padding:48px max(5vw,16px)}
+header>*,section>*{max-width:1100px;margin-inline:auto}
+section:nth-of-type(even){background:var(--band)}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.1;margin-block:0 12px}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin-block:0 8px}
+h3{font-size:22px;line-height:1.25;margin-block:32px 12px}
+h4{font-size:17px;margin:0 0 6px}
+p{margin-block:0 12px}
+header p,section>p,.slice>p{max-width:1100px}
+nav{position:sticky;top:0;background:var(--old);display:flex;overflow-x:auto;padding:4px max(5vw,16px);white-space:nowrap;z-index:1}
+nav a{flex:none;color:var(--on);padding:10px 12px;font-weight:600;text-decoration:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 36px}
+.today,.after,.screen,.opt{border:2px solid var(--ink);padding:14px}
+.today{border-style:dashed}
+.after,.opt.on{background:var(--new);color:var(--on)}
+.screen{background:var(--bg)}
+.screen b,.today b,.after b,.opt b{display:block}
+.opt{margin-bottom:10px;background:var(--bg)}
+.opt.on{background:var(--old)}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:760px;height:auto;font:500 15px system-ui,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--line)}
+thead th{border:0}
+.slice{border-top:3px solid var(--ink);padding-block:22px}
+.slice h3{margin-top:0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.mode{font-size:15px;padding:4px 10px;border:2px solid var(--ink)}
+.mode.human{background:var(--ink);color:var(--bg)}
+ul,ol{margin:0;padding-left:22px}
+li{margin-bottom:6px}
+details{border:1.5px solid var(--ink);background:var(--bg);margin-block:16px}
+summary{padding:12px 14px;font-weight:600;cursor:pointer}
+details>div{padding:0 14px 14px}
+code{font:600 .9em ui-monospace,monospace;overflow-wrap:anywhere}
+a{color:inherit}
+.box{stroke:var(--ink);stroke-width:2}.o{fill:var(--old)}.n{fill:var(--new)}
+.bt{fill:var(--on);text-anchor:middle;font-weight:600}.bs{fill:var(--on);text-anchor:middle;font-size:14px}
+.lt{fill:var(--ink);text-anchor:middle}
+.ar{stroke:var(--ink);stroke-width:2.5;fill:none}.life{stroke:var(--soft);stroke-dasharray:4 5}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;min-width:0" aria-hidden="true"><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs></svg>
+
+<header>
+  <h1>Borrowers get an email the day before a tool is due</h1>
+  <p>Toolshed will remind each borrower the evening before their tool is due back. <a href="https://example.com/LIB-42">LIB-42</a> covers the email setup, which needs you, and the code that sends the reminder, which AI builds.</p>
+</header>
+
+<nav aria-label="Sections"><a href="#why">Why</a><a href="#before">Before and after</a><a href="#questions">Questions</a><a href="#plan">Plan</a><a href="#slices">Slices and steps</a></nav>
+
+<section id="why">
+  <h2>Why</h2>
+  <p>Nobody has measured how many late returns are people who forgot, so the size of the gain is unknown.</p>
+  <div class="two">
+    <div><h3>The borrower avoids a late fee</h3><div class="two"><div class="today"><b>Today</b>Has to remember the date</div><div class="after"><b>After</b>Gets an email the evening before</div></div></div>
+    <div><h3>The next borrower gets the tool on time</h3><div class="two"><div class="today"><b>Today</b>The desk phones late borrowers</div><div class="after"><b>After</b>Fewer tools are late to begin with</div></div></div>
+  </div>
+</section>
+
+<section id="before">
+  <h2>Before and after</h2>
+  <p>Sam borrows a cordless drill. It is due back on Friday.</p>
+  <div class="two">
+    <div><h3>Before</h3><div class="screen"><b>Sam's inbox, Thursday evening</b>Nothing from Toolshed</div></div>
+    <div><h3>After</h3><div class="screen"><b>Sam's inbox, Thursday evening</b>Toolshed &lt;hello@reminders.example.org&gt;<br><strong>Your cordless drill is due tomorrow</strong><br>Hi Sam, please bring it back by Friday at 17:00.</div></div>
+  </div>
+  <h3>What happens today</h3>
+  <div class="scroll"><svg viewBox="0 0 1000 230" role="img" aria-label="The desk records the loan in toolshed-api, which saves the due date. Nothing reaches Sam.">
+    <line class="life" x1="160" y1="50" x2="160" y2="222"/><line class="life" x1="500" y1="50" x2="500" y2="222"/><line class="life" x1="840" y1="50" x2="840" y2="222"/>
+    <rect class="box o" x="80" y="8" width="160" height="42"/><text class="bt" x="160" y="34">Desk</text>
+    <rect class="box o" x="420" y="8" width="160" height="42"/><text class="bt" x="500" y="34">toolshed-api</text>
+    <rect class="box o" x="760" y="8" width="160" height="42"/><text class="bt" x="840" y="34">Sam</text>
+    <text class="lt" x="330" y="86">lends the drill until Friday</text><path class="ar" d="M160 96H497" marker-end="url(#tip)"/>
+    <rect class="box o" x="410" y="116" width="180" height="32"/><text class="bs" x="500" y="137">saves the due date</text>
+    <rect class="box o" x="760" y="176" width="160" height="32"/><text class="bs" x="840" y="197">hears nothing</text>
+  </svg></div>
+  <h3>What happens after</h3>
+  <div class="scroll"><svg viewBox="0 0 1000 290" role="img" aria-label="On Thursday evening the reminder job finds loans due tomorrow, saves one reminder for Sam, and sends it through the email provider to Sam.">
+    <line class="life" x1="130" y1="50" x2="130" y2="282"/><line class="life" x1="380" y1="50" x2="380" y2="282"/><line class="life" x1="630" y1="50" x2="630" y2="282"/><line class="life" x1="880" y1="50" x2="880" y2="282"/>
+    <rect class="box n" x="40" y="8" width="180" height="42"/><text class="bt" x="130" y="34">Reminder job</text>
+    <rect class="box o" x="300" y="8" width="160" height="42"/><text class="bt" x="380" y="34">toolshed-api</text>
+    <rect class="box o" x="550" y="8" width="160" height="42"/><text class="bt" x="630" y="34">Email provider</text>
+    <rect class="box o" x="800" y="8" width="160" height="42"/><text class="bt" x="880" y="34">Sam</text>
+    <text class="lt" x="255" y="86">what is due tomorrow?</text><path class="ar" d="M130 96H377" marker-end="url(#tip)"/>
+    <text class="lt" x="255" y="136">Sam, cordless drill</text><path class="ar" d="M380 146H133" marker-end="url(#tip)"/>
+    <rect class="box n" x="36" y="166" width="188" height="32"/><text class="bs" x="130" y="187">saves one reminder</text>
+    <text class="lt" x="505" y="222">sends the email</text><path class="ar" d="M130 232H627" marker-end="url(#tip)"/>
+    <text class="lt" x="755" y="262">due tomorrow</text><path class="ar" d="M630 272H877" marker-end="url(#tip)"/>
+  </svg></div>
+</section>
+
+<section id="questions">
+  <h2>Questions</h2>
+  <p>One is decided and one is open. Reply with something like "2A", or comment on the question.</p>
+  <h3>1. Which address do reminders come from? Decided 3 March</h3>
+  <div class="two">
+    <p>Decided: a subdomain. Bounced reminders can't hurt the email the library staff send every day.<br><strong>Affects slices 1 and 4</strong></p>
+    <div><div class="opt on"><b>A. reminders.example.org (chosen)</b>Three new DNS records. Staff email is untouched.</div><div class="opt"><b>B. example.org</b>Shorter. A bad week of bounces could send staff email to spam.</div></div>
+  </div>
+  <h3>2. Where do replies go?</h3>
+  <div class="two">
+    <p>Say Sam answers the reminder with "Can I keep it until Monday?" Someone has to see that, or the email has to say nobody will.<br><strong>Affects slice 4</strong></p>
+    <div><div class="opt on"><b>A. The front desk inbox (recommended)</b>Sam gets an answer. The desk reads a few more emails a day.</div><div class="opt"><b>B. Nowhere</b>No extra work. The email tells Sam to phone the desk.</div></div>
+  </div>
+  <h3>Already settled</h3>
+  <div class="scroll"><table><thead><tr><th>Topic</th><th>Answer</th><th>Where it comes from</th></tr></thead><tbody>
+    <tr><td>When it goes out</td><td>17:00 the day before</td><td>LIB-42</td></tr>
+    <tr><td>Email provider</td><td>The one receipts already use</td><td>ADR 0007</td></tr>
+    <tr><td>Borrowers with no email address</td><td>Skipped, and the skip is recorded</td><td>Matches how receipts work</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="plan">
+  <h2>Plan</h2>
+  <p>How the system works once this is built. Blue exists today, and orange is new.</p>
+  <h3>One reminder, from due date to inbox</h3>
+  <div class="scroll"><svg viewBox="0 0 1000 150" role="img" aria-label="The loans table exists. The reminder job, reminders table, and verified domain are new. The email reaches Sam.">
+    <rect class="box o" x="10" y="30" width="160" height="84"/><text class="bt" x="90" y="66">loans</text><text class="bs" x="90" y="90">due dates, today</text>
+    <rect class="box n" x="215" y="30" width="160" height="84"/><text class="bt" x="295" y="66">Reminder job</text><text class="bs" x="295" y="90">slice 2</text>
+    <rect class="box n" x="420" y="30" width="160" height="84"/><text class="bt" x="500" y="66">reminders</text><text class="bs" x="500" y="90">one per loan, slice 3</text>
+    <rect class="box n" x="625" y="30" width="160" height="84"/><text class="bt" x="705" y="66">Verified domain</text><text class="bs" x="705" y="90">slice 1</text>
+    <rect class="box o" x="830" y="30" width="160" height="84"/><text class="bt" x="910" y="78">Sam's inbox</text>
+    <path class="ar" d="M170 72H212" marker-end="url(#tip)"/><path class="ar" d="M375 72H417" marker-end="url(#tip)"/><path class="ar" d="M580 72H622" marker-end="url(#tip)"/><path class="ar" d="M785 72H827" marker-end="url(#tip)"/>
+  </svg></div>
+  <h3>Where each requirement lands</h3>
+  <div class="scroll"><table><thead><tr><th>Requirement</th><th>Today</th><th>Slice</th></tr></thead><tbody>
+    <tr><td>Email comes from the library's own domain</td><td>No records on the subdomain</td><td>1</td></tr>
+    <tr><td>One email the evening before, naming the tool and the time</td><td>Nothing reads due dates in the evening</td><td>2</td></tr>
+    <tr><td>No email once the tool is back, and never two</td><td>Nothing records what was sent</td><td>3</td></tr>
+    <tr><td>Works in staging with a real inbox</td><td>Email is off in staging</td><td>4</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="slices">
+  <h2>Slices and steps</h2>
+  <p>The work in order: four slices. <strong>Needs Human</strong> slices need your sign-in, a key, or a check from you. <strong>Autonomous</strong> slices are built and tested by AI without you. Slice 1 is the first you can see. Slices 2 to 4 form one pull request.</p>
+  <div class="scroll"><table><thead><tr><th>Slice</th><th>What you get from it</th><th>Execution mode</th><th>Can start</th></tr></thead><tbody>
+    <tr><td><a href="#s1">1. Own domain</a></td><td>A real test email in your inbox</td><td>Needs Human</td><td>Now</td></tr>
+    <tr><td><a href="#s2">2. The reminder</a></td><td>Borrowers are emailed the evening before</td><td>Autonomous</td><td>After your approval</td></tr>
+    <tr><td><a href="#s3">3. No wrong emails</a></td><td>No duplicates, and nothing once the tool is back</td><td>Autonomous</td><td>After 2</td></tr>
+    <tr><td><a href="#s4">4. On in staging</a></td><td>The whole path works for a real borrower</td><td>Needs Human</td><td>After 1, 3 and question 2</td></tr>
+  </tbody></table></div>
+  <div class="scroll" style="margin-block:24px"><svg viewBox="0 0 1000 220" role="img" aria-label="Slice 1 leads to slice 4. Slice 2 leads to slice 3, which leads to slice 4.">
+    <rect class="box n" x="10" y="10" width="210" height="70"/><text class="bt" x="115" y="41">1. Own domain</text><text class="bs" x="115" y="63">Needs Human</text>
+    <rect class="box n" x="10" y="140" width="210" height="70"/><text class="bt" x="115" y="171">2. The reminder</text><text class="bs" x="115" y="193">Autonomous</text>
+    <rect class="box n" x="350" y="140" width="210" height="70"/><text class="bt" x="455" y="171">3. No wrong emails</text><text class="bs" x="455" y="193">Autonomous</text>
+    <rect class="box n" x="780" y="75" width="210" height="70"/><text class="bt" x="885" y="106">4. On in staging</text><text class="bs" x="885" y="128">Needs Human</text>
+    <path class="ar" d="M220 45H680V98H777" marker-end="url(#tip)"/><path class="ar" d="M220 175H347" marker-end="url(#tip)"/><path class="ar" d="M560 175H680V122H777" marker-end="url(#tip)"/>
+  </svg></div>
+
+  <div class="slice" id="s1">
+    <h3>1. Prove Toolshed can send email from its own domain <span class="mode human">Needs Human</span></h3>
+    <p><strong>Why:</strong> inboxes send email from an unproven domain to spam, or refuse it. This slice proves the address is ours before any borrower depends on it.</p>
+    <div class="two">
+      <div><h4>Your steps</h4><ol><li>In the email provider's console, add the domain <code>reminders.example.org</code>.</li><li>Add the three DNS records below where the domain is managed.</li><li>Send a test email from the console to your own inbox.</li></ol></div>
+      <div><h4>AI helps</h4><ul><li>Checks the DNS records from outside once you add them.</li><li>Reads the test email's headers if you paste them. Never paste a key.</li></ul></div>
+    </div>
+    <details><summary>DNS records to paste</summary><div class="scroll"><table><thead><tr><th>Type</th><th>Host</th><th>Value</th></tr></thead><tbody><tr><td>CNAME</td><td><code>key1._domainkey.reminders</code></td><td>Shown in the console</td></tr><tr><td>TXT</td><td><code>reminders</code></td><td><code>v=spf1 include:mail.example.net ~all</code></td></tr><tr><td>TXT</td><td><code>_dmarc.reminders</code></td><td><code>v=DMARC1; p=quarantine</code></td></tr></tbody></table></div></details>
+    <div class="two"><div><h4>Done when</h4>The test email lands in your inbox, and its headers show SPF, DKIM and DMARC as passed.</div><div><h4>Can start</h4>Now.</div></div>
+  </div>
+
+  <div class="slice" id="s2">
+    <h3>2. Email the borrower the evening before <span class="mode">Autonomous</span></h3>
+    <p><strong>Why:</strong> this is the feature itself. Today the due date is saved and nobody is told.</p>
+    <div class="two">
+      <div><h4>AI builds</h4><ul><li>A job that runs at 17:00 and finds every loan due tomorrow.</li><li>An email that names the tool and the time it is due.</li></ul></div>
+      <div><h4>Your part</h4>None while it is being built.</div>
+    </div>
+    <details><summary>Technical details</summary><div>A new job in <code>jobs/due_reminders</code> reads <code>loans.due_at</code> and sends through the existing <code>mailer</code> module, with one new template.</div></details>
+    <div class="two"><div><h4>Done when</h4>A test lends Sam a drill due tomorrow and sees exactly one email at a stand-in provider.</div><div><h4>Can start</h4>Once you approve the plan and give the go-ahead. It doesn't need slice 1.</div></div>
+  </div>
+
+  <div class="slice" id="s3">
+    <h3>3. Never remind someone who brought it back <span class="mode">Autonomous</span></h3>
+    <p><strong>Why:</strong> a wrong reminder sends Sam looking for a drill already on our shelf, and teaches people to ignore the next one.</p>
+    <div class="two">
+      <div><h4>AI builds</h4><ul><li>Returning a tool cancels its reminder.</li><li>Running the job twice sends nothing new.</li><li>A borrower with no email address is skipped, and the skip is recorded.</li></ul></div>
+      <div><h4>Your part</h4>None while it is being built.</div>
+    </div>
+    <details><summary>Technical details</summary><div>A <code>reminders</code> table with one row per loan. The job claims a row before it sends.</div></details>
+    <div class="two"><div><h4>Done when</h4>A test passes for each of those three cases.</div><div><h4>Can start</h4>After slice 2.</div></div>
+  </div>
+
+  <div class="slice" id="s4">
+    <h3>4. Turn it on in staging and try it for real <span class="mode human">Needs Human</span></h3>
+    <p><strong>Why:</strong> until here, the email setup and the code have never met. This slice connects them and checks the path the way a borrower would see it.</p>
+    <div class="two">
+      <div><h4>AI first</h4><ul><li>Runs the full checks and a review, then shows you the change.</li><li>Asks before it commits, pushes, or opens the pull request.</li></ul></div>
+      <div><h4>Then your steps</h4><ol><li>Review and merge the pull request.</li><li>Add the settings below to staging.</li><li>Lend yourself two tools due tomorrow, and return one before 17:00.</li><li>Check that one email arrives, for the tool you still have.</li></ol></div>
+    </div>
+    <details><summary>Settings for staging</summary><div class="scroll"><table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody><tr><td><code>MAIL_FROM</code></td><td><code>hello@reminders.example.org</code></td></tr><tr><td><code>MAIL_REPLY_TO</code></td><td>Waits for question 2</td></tr><tr><td><code>MAIL_API_KEY</code></td><td>From the provider's console. Paste it only into staging's settings.</td></tr></tbody></table></div></details>
+    <div class="two"><div><h4>Done when</h4>Exactly one reminder arrives, and it names the right tool.</div><div><h4>Can start</h4>After slices 1 and 3, and question 2.</div></div>
+  </div>
+</section>
+
+</body>
+</html>
